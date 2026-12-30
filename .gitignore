@@ -1,0 +1,10 @@
+tests/qa_artifacts/
+.env
+.env.*
+*.pem
+*.key
+*.tmp
+*.bak
+__pycache__/
+.DS_Store
+Thumbs.db

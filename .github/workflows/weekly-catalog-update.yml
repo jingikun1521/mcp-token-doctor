@@ -1,0 +1,63 @@
+name: Weekly Catalog Freshness & Auto-Prune
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # Every Monday 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update-catalog:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Prune deprecated entries and apply catalog overrides
+        run: |
+          if [ -f "scripts/catalog-overrides.json" ]; then
+            node scripts/sync-catalog.mjs --prune --overrides scripts/catalog-overrides.json
+          else
+            node scripts/sync-catalog.mjs --prune
+          fi
+
+      - name: Validate catalog schema and freshness
+        run: node scripts/sync-catalog.mjs --check
+
+      - name: Run full unit tests (gate before commit)
+        run: node --test tests/engine.test.mjs
+
+      - name: Commit and push only if catalog changed and all tests passed
+        id: commit
+        run: |
+          if git diff --quiet site/data/catalog.json site/sitemap.xml; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No catalog changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/catalog.json site/sitemap.xml
+          git commit -m "chore(catalog): auto-prune deprecated entries & sync latest specs"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy-pages:
+    needs: update-catalog
+    if: needs.update-catalog.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

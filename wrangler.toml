@@ -1,0 +1,4 @@
+# Cloudflare Pages static deployment config (0-cost, no build step required)
+name = "mcp-token-doctor"
+pages_build_output_dir = "site"
+compatibility_date = "2026-12-30"

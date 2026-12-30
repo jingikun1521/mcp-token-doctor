@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jingikun1521.github.io/mcp-token-doctor/sitemap.xml

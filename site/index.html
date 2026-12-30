@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MCP Token Doctor — MCP Context Bloat Analyzer, Multi-IDE Converter & AI Coding Cost Calculator</title>
+  <meta name="description" content="100% browser-local MCP config analyzer. Measure upfront MCP token overhead, convert configs across Claude Code, Cursor, Codex CLI, VS Code & Windsurf, and compare AI subscriptions vs API Prompt Caching." />
+  <link rel="canonical" href="https://jingikun1521.github.io/mcp-token-doctor/" />
+  <meta property="og:title" content="MCP Token Doctor — Context Bloat Analyzer & Multi-IDE Converter" />
+  <meta property="og:description" content="Diagnose MCP token bloat, convert Claude/Cursor/Codex/VSCode MCP configs locally, and calculate AI subscription vs API prompt caching break-even." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='monospace' font-weight='800' font-size='28'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MCP Token Doctor",
+    "url": "https://jingikun1521.github.io/mcp-token-doctor/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "100% client-side MCP token bloat analyzer, multi-IDE config converter (Claude, Cursor, Codex CLI, VS Code, Windsurf), and AI subscription vs API prompt caching calculator."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does MCP Token Doctor upload my mcp.json or API keys to any server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. MCP Token Doctor runs 100% locally in your browser using pure JavaScript. There is no backend server, no database, and zero network upload of your config."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do MCP servers drain Claude Code or Cursor 5-hour limits so fast?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Every enabled MCP server injects its full JSON tool schemas into the prompt context on every turn. Enabling 6 to 8 heavy servers can consume 25,000 to 35,000 tokens per turn before you type a single message."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I convert Claude mcp.json to Codex CLI config.toml or VS Code mcp.json?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Paste any supported JSON or TOML MCP config and switch tabs to export clean Claude Desktop/Code, Cursor, Codex CLI TOML, VS Code servers, or Windsurf formats."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-title">MCP Token Doctor</span>
+        <span class="brand-sub" data-i18n="brandSub">100% Browser-Local · Zero Upload</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#doctor" data-i18n="navDoctor">Token Doctor</a>
+        <a href="#converter" data-i18n="navConvert">IDE Converter</a>
+        <a href="#pricing" data-i18n="navPricing">Sub vs API</a>
+        <a href="#receipt" data-i18n="navReceipt">Receipt Card</a>
+        <a href="#guides" data-i18n="navGuides">Guides</a>
+        <button id="lang-toggle" class="btn btn-sm" type="button">한국어</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="privacy-pill" data-i18n="privacyBadge">ZERO SERVER UPLOAD — Your mcp.json &amp; API keys never leave your browser.</div>
+      <h1 data-i18n="heroTitle">Stop Burning 30K Tokens Before Typing Your First Prompt</h1>
+      <p data-i18n="heroDesc">Diagnose MCP context bloat, convert configs across Claude Code, Cursor, Codex CLI &amp; VS Code in one click, and calculate whether flat subscriptions or API Prompt Caching saves you more.</p>
+    </section>
+
+    <!-- AdSense Top Slot (Auto-shown only when enabled in site-config.js) -->
+    <div class="ad-slot-wrapper card" hidden>
+      <ins class="adsbygoogle" style="display:block" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- Section 1: MCP Bloat Doctor -->
+    <section id="doctor" class="card">
+      <div class="section-head">
+        <h2 data-i18n="inputTitle">1. Paste Your MCP Config (JSON or Codex TOML)</h2>
+        <span class="muted"><span data-i18n="detectedFormat">Detected:</span> <strong id="detected-format-val" class="mono">-</strong></span>
+      </div>
+      <p class="muted" data-i18n="inputHint">Supports Claude Desktop/Code, Cursor, VS Code (servers), Windsurf, and Codex CLI config.toml.</p>
+
+      <div class="preset-bar">
+        <span class="muted" data-i18n="presetLabel">Load Sample:</span>
+        <button class="btn btn-sm" type="button" data-preset="bloated" data-i18n="presetBloated">Heavy Bloat (8 MCPs)</button>
+        <button class="btn btn-sm" type="button" data-preset="lean" data-i18n="presetLean">Lean Setup (3 MCPs)</button>
+        <button class="btn btn-sm" type="button" data-preset="codexToml" data-i18n="presetCodex">Codex TOML (5 MCPs)</button>
+      </div>
+
+      <textarea id="mcp-input" spellcheck="false" aria-label="MCP configuration input"></textarea>
+      <div id="parse-error" class="error-box" hidden></div>
+
+      <div class="input-actions">
+        <div>
+          <button id="btn-analyze" class="btn btn-primary" type="button" data-i18n="btnAnalyze">Diagnose &amp; Convert</button>
+          <button id="btn-clear" class="btn" type="button" data-i18n="btnClear">Clear</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiServers">Active MCP Servers</span>
+          <div id="kpi-servers-val" class="kpi-value">-</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiTokensTurn">Upfront Tokens / Turn</span>
+          <div id="kpi-tokens-val" class="kpi-value">-</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiContextShare">200K Context Share</span>
+          <div id="kpi-context-val" class="kpi-value">-</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiQuotaDrain">5-Hour Quota Drain</span>
+          <div id="kpi-quota-val" class="kpi-value">-</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiGrade">Context Health Grade</span>
+          <div id="kpi-grade-val" class="kpi-value">-</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3 data-i18n="breakdownTitle">Server-by-Server Token Breakdown</h3>
+          <div id="server-breakdown-list"></div>
+        </div>
+        <div>
+          <h3 data-i18n="rxTitle">Diet Prescriptions</h3>
+          <ul id="prescription-list" class="rx-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Multi-IDE Converter -->
+    <section id="converter" class="card">
+      <div class="section-head">
+        <h2 data-i18n="converterTitle">2. Multi-IDE Config Converter (5 Formats)</h2>
+      </div>
+      <p class="muted" data-i18n="converterDesc">Convert your parsed MCP servers cleanly across IDEs without manual JSON/TOML edits.</p>
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" type="button" data-ide="codex">Codex CLI (TOML)</button>
+        <button class="tab-btn" type="button" data-ide="claude">Claude Desktop / Code</button>
+        <button class="tab-btn" type="button" data-ide="cursor">Cursor (.cursor/mcp.json)</button>
+        <button class="tab-btn" type="button" data-ide="vscode">VS Code (servers)</button>
+        <button class="tab-btn" type="button" data-ide="windsurf">Windsurf</button>
+      </div>
+
+      <div class="code-header">
+        <span id="converted-filename" class="mono muted">config.toml</span>
+        <div>
+          <button id="btn-copy-converted" class="btn btn-sm" type="button" data-i18n="btnCopy">Copy</button>
+          <button id="btn-download-converted" class="btn btn-sm btn-primary" type="button" data-i18n="btnDownload">Download File</button>
+        </div>
+      </div>
+      <pre id="converted-code" class="code-output"></pre>
+    </section>
+
+    <!-- Section 3: Subscription vs API Caching Simulator -->
+    <section id="pricing" class="card">
+      <div class="section-head">
+        <h2 data-i18n="pricingTitle">3. AI Coding Subscription vs API Prompt Caching Simulator</h2>
+      </div>
+      <p class="muted" data-i18n="pricingDesc">Automatically synced with your MCP overhead above. See your true break-even point.</p>
+
+      <div class="pricing-grid">
+        <div class="field">
+          <label for="inp-model" data-i18n="lblModel">Model</label>
+          <select id="inp-model" class="pricing-input">
+            <option value="claude-sonnet">Claude Sonnet 4.x ($3 / $0.30 cached)</option>
+            <option value="claude-opus">Claude Opus 4.x ($15 / $1.50 cached)</option>
+            <option value="gpt-codex">OpenAI GPT-5 / Codex ($2.50 / $0.25 cached)</option>
+            <option value="gemini-pro">Gemini 2.5 Pro ($1.25 / $0.31 cached)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="inp-days" data-i18n="lblDays">Coding Days / Mo</label>
+          <input id="inp-days" class="pricing-input" type="number" min="1" max="31" value="22" />
+        </div>
+        <div class="field">
+          <label for="inp-sessions" data-i18n="lblSessions">Sessions / Day</label>
+          <input id="inp-sessions" class="pricing-input" type="number" min="1" max="30" value="3" />
+        </div>
+        <div class="field">
+          <label for="inp-turns" data-i18n="lblTurns">Turns / Session</label>
+          <input id="inp-turns" class="pricing-input" type="number" min="1" max="200" value="20" />
+        </div>
+        <div class="field">
+          <label for="inp-prompt-tok" data-i18n="lblPromptTok">Avg Prompt Tokens</label>
+          <input id="inp-prompt-tok" class="pricing-input" type="number" min="500" max="180000" step="500" value="12000" />
+        </div>
+        <div class="field">
+          <label for="inp-mcp-tok" data-i18n="lblMcpTok">MCP Overhead / Turn</label>
+          <input id="inp-mcp-tok" class="pricing-input" type="number" min="0" max="100000" step="500" value="15000" />
+        </div>
+        <div class="field">
+          <label for="inp-output-tok" data-i18n="lblOutputTok">Avg Output Tokens</label>
+          <input id="inp-output-tok" class="pricing-input" type="number" min="100" max="32000" step="100" value="1200" />
+        </div>
+        <div class="field">
+          <label for="inp-cache"><span data-i18n="lblCacheHit">Prompt Cache Hit Rate (%)</span>: <strong id="cache-val-badge">75%</strong></label>
+          <input id="inp-cache" class="pricing-input" type="range" min="0" max="95" step="5" value="75" />
+        </div>
+        <div class="field">
+          <label for="inp-current-sub" data-i18n="lblCurrentSub">Current Monthly Sub ($)</label>
+          <input id="inp-current-sub" class="pricing-input" type="number" min="0" max="500" step="10" value="100" />
+        </div>
+      </div>
+
+      <div class="pricing-results">
+        <div class="pricing-box">
+          <span class="kpi-label" data-i18n="resUncached">API (No Cache)</span>
+          <div id="res-uncached" class="pricing-val">-</div>
+        </div>
+        <div class="pricing-box">
+          <span class="kpi-label" data-i18n="resCached">API (With Cache)</span>
+          <div id="res-cached" class="pricing-val">-</div>
+        </div>
+        <div class="pricing-box">
+          <span class="kpi-label" data-i18n="resMcpTax">MCP Schema Tax / Mo</span>
+          <div id="res-mcp-tax" class="pricing-val">-</div>
+        </div>
+        <div class="pricing-box highlight">
+          <span class="kpi-label" data-i18n="resBestPlan">Optimal Prescription</span>
+          <div id="res-best-plan" class="pricing-val">-</div>
+        </div>
+        <div class="pricing-box">
+          <span class="kpi-label" data-i18n="resSavings">Est. Monthly Savings vs Current Sub</span>
+          <div id="res-savings" class="pricing-val">-</div>
+        </div>
+        <div class="pricing-box">
+          <span class="kpi-label" data-i18n="resBreakEven">Break-Even Volume</span>
+          <div id="res-breakeven" class="pricing-val">-</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gumroad Pre-built Digital Product Banner (Configurable via site-config.js) -->
+    <section id="gumroad-banner" class="promo-card" hidden></section>
+
+    <!-- Section 4: Shareable PNG Receipt -->
+    <section id="receipt" class="card">
+      <div class="section-head">
+        <h2 data-i18n="receiptTitle">4. Shareable MCP Bloat &amp; Savings Receipt (PNG)</h2>
+      </div>
+      <div class="receipt-wrap">
+        <canvas id="receipt-canvas" width="800" height="1040" aria-label="MCP Token Doctor receipt card"></canvas>
+        <div>
+          <p class="muted" data-i18n="receiptDesc">Download a crisp receipt card for X, Reddit (r/ClaudeAI, r/cursor), or GeekNews.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <button id="btn-download-png" class="btn btn-primary" type="button" data-i18n="btnDownloadPng">Download PNG Receipt</button>
+            <button id="btn-copy-share" class="btn" type="button" data-i18n="btnCopyShare">Copy Share Text</button>
+          </div>
+          <div style="margin-top:24px;">
+            <p id="affiliate-disclosure" class="muted" style="font-size:0.78rem; margin-bottom:10px;"></p>
+            <div id="affiliate-grid" class="aff-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- pSEO Guides Hub -->
+    <section id="guides" class="card">
+      <h2 data-i18n="guidesTitle">Deep-Dive Guides (pSEO)</h2>
+      <div class="guide-grid">
+        <a class="guide-card" href="./guides/claude-code-mcp-token-limit.html">
+          <h3>How to Fix Claude Code 5-Hour Limit Drain from MCP Bloat</h3>
+          <p>Why 7+ MCP servers burn 30K tokens before your first prompt and how to trim context overhead by 70%.</p>
+        </a>
+        <a class="guide-card" href="./guides/convert-mcp-json-claude-cursor-codex.html">
+          <h3>Convert mcp.json Between Claude, Cursor, Codex CLI (TOML) &amp; VS Code</h3>
+          <p>Side-by-side schema differences for mcpServers, servers, and [mcp_servers.*] TOML blocks.</p>
+        </a>
+        <a class="guide-card" href="./guides/ai-subscription-vs-api-caching.html">
+          <h3>Claude Max ($100/$200) vs API Prompt Caching Break-Even Math</h3>
+          <p>When 90% prompt caching beats flat AI subscriptions and when flat plans still win.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="card">
+      <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+      <details class="faq-item" open>
+        <summary>Does MCP Token Doctor upload my mcp.json or API tokens anywhere?</summary>
+        <p>No. Everything parses, calculates, converts, and renders PNG receipts 100% locally in your browser. Zero backend calls, zero telemetry of your config.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How are per-server MCP token counts estimated?</summary>
+        <p>We map 20+ popular MCP servers (GitHub, Playwright, Supabase, Notion, Jira, etc.) using empirical tool counts and average JSON schema sizes (~200-250 tokens/tool), plus a conservative heuristic for custom servers.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why is Codex CLI TOML different from Claude and VS Code?</summary>
+        <p>Claude Desktop/Code and Cursor use a JSON <code>mcpServers</code> object, VS Code uses <code>servers</code> with explicit <code>type: "stdio"|"http"</code>, and OpenAI Codex CLI uses <code>[mcp_servers.&lt;name&gt;]</code> TOML tables inside <code>~/.codex/config.toml</code>.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="./privacy.html" data-i18n="footerPrivacy">Privacy (Zero-Upload)</a>
+        <a href="./terms.html" data-i18n="footerTerms">Terms</a>
+        <a href="./about.html" data-i18n="footerAbout">About</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </div>
+      <p data-i18n="footerNote">100% client-side static web utility. No cookies, no backend, no config upload.</p>
+      <p id="catalog-updated-badge" class="muted" style="font-size: 0.78rem; margin-top: 6px;">Catalog synced: 2026-12-30 (Auto-pruned)</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

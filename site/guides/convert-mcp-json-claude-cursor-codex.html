@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Convert mcp.json Between Claude, Cursor, Codex CLI (TOML) &amp; VS Code — MCP Token Doctor</title>
+  <meta name="description" content="Exact schema differences and one-click local converter between Claude Desktop/Code mcpServers, Cursor mcp.json, VS Code servers, Windsurf, and OpenAI Codex CLI config.toml." />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-title">MCP Token Doctor</span><span class="brand-sub">100% Browser-Local · Zero Upload</span></a>
+      <nav class="main-nav"><a href="../index.html">Open Converter</a><a href="./claude-code-mcp-token-limit.html">MCP Bloat Guide</a><a href="./ai-subscription-vs-api-caching.html">Sub vs API Guide</a></nav>
+    </div>
+  </header>
+  <main class="container article-wrap card">
+    <h1>Convert MCP Configs Across Claude, Cursor, Codex CLI &amp; VS Code</h1>
+    <p class="muted">Updated 2026-12-30 · Multi-IDE Schema Reference</p>
+    <p>Developers switching between Claude Code, Cursor, VS Code Copilot, Windsurf, and OpenAI Codex CLI constantly fight subtle config format differences. Here is the exact mapping our local converter handles automatically:</p>
+    <h2>1. Root Key &amp; Format Differences</h2>
+    <ul>
+      <li><strong>Claude Desktop / Claude Code:</strong> JSON root key <code>mcpServers</code>, remote servers use <code>type: "http"</code> + <code>url</code>.</li>
+      <li><strong>Cursor (<code>.cursor/mcp.json</code>):</strong> JSON root key <code>mcpServers</code>, remote servers accept <code>url</code> directly.</li>
+      <li><strong>VS Code (<code>.vscode/mcp.json</code>):</strong> JSON root key <code>servers</code> (not <code>mcpServers</code>) with explicit <code>type: "stdio"</code> or <code>"http"</code>.</li>
+      <li><strong>Windsurf:</strong> JSON root key <code>mcpServers</code>, remote servers use <code>serverUrl</code>.</li>
+      <li><strong>OpenAI Codex CLI (<code>~/.codex/config.toml</code>):</strong> TOML tables <code>[mcp_servers.&lt;name&gt;]</code> and nested <code>[mcp_servers.&lt;name&gt;.env]</code>.</li>
+    </ul>
+    <h2>2. Zero-Upload Conversion</h2>
+    <p>Because MCP configs frequently contain personal access tokens inside <code>env</code>, never paste them into server-hosted converters. MCP Token Doctor parses and converts JSON/TOML 100% inside your browser.</p>
+    <p style="margin-top:24px;"><a class="btn btn-primary" href="../index.html#converter">Convert Your MCP Config Now -></a></p>
+  </main>
+</body>
+</html>

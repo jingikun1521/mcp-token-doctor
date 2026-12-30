@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fix Claude Code 5-Hour Limit Drain from MCP Token Bloat — MCP Token Doctor</title>
+  <meta name="description" content="Learn why attaching 6-8 MCP servers consumes 25K-35K upfront tokens per turn in Claude Code and Cursor, and how to cut MCP context bloat by 70%." />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-title">MCP Token Doctor</span><span class="brand-sub">100% Browser-Local · Zero Upload</span></a>
+      <nav class="main-nav"><a href="../index.html">Open Analyzer</a><a href="./convert-mcp-json-claude-cursor-codex.html">IDE Converter Guide</a><a href="./ai-subscription-vs-api-caching.html">Sub vs API Guide</a></nav>
+    </div>
+  </header>
+  <main class="container article-wrap card">
+    <h1>How to Fix Claude Code &amp; Cursor 5-Hour Limit Drain from MCP Bloat</h1>
+    <p class="muted">Updated 2026-12-30 · Practical Vibe Coding Guide</p>
+    <p>If you hit Claude Pro or Claude Max 5-hour session limits after only a handful of prompts, your <code>mcp.json</code> is often the silent culprit. Every enabled Model Context Protocol (MCP) server injects its full JSON tool schema into every single turn before you type a word.</p>
+    <h2>1. The Hidden Math of MCP Schema Overhead</h2>
+    <p>A single tool definition averages 200 to 250 tokens. Large servers like GitHub MCP (26 tools), Playwright MCP (22 tools), Supabase MCP (20 tools), and Jira MCP (24 tools) easily add 4,500 to 6,000 tokens each. Enabling 7 or 8 servers globally pushes upfront overhead past <strong>30,000 tokens per turn</strong>—consuming 15% of a 200K context window on turn 1.</p>
+    <h2>2. Four Fast Diet Rules (Save 60–75% Tokens)</h2>
+    <ul>
+      <li><strong>Drop redundant native tools:</strong> Claude Code, Cursor, and Codex CLI already read/edit local files natively. Disabling <code>filesystem</code> MCP immediately recovers ~2,400 tokens/turn.</li>
+      <li><strong>Never stack duplicate browser servers:</strong> Keep either Playwright MCP or Puppeteer MCP, not both.</li>
+      <li><strong>Prefer CLI over heavy MCP when possible:</strong> Running <code>gh</code> or <code>docker</code> via shell consumes 0 upfront schema tokens.</li>
+      <li><strong>Split global vs project configs:</strong> Keep only ultra-lightweight servers (like <code>context7</code> or <code>fetch</code>) globally, and load Supabase/Stripe/Jira only inside project-level <code>.mcp.json</code>.</li>
+    </ul>
+    <p style="margin-top:24px;"><a class="btn btn-primary" href="../index.html">Analyze Your mcp.json Locally (Free) -></a></p>
+  </main>
+</body>
+</html>

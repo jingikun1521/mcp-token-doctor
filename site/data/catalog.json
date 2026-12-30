@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-30",
+  "maxStaleDays": 90,
+  "models": {
+    "claude-sonnet": {
+      "name": "Claude Sonnet 4.x",
+      "inputPer1M": 3.0,
+      "cachedInputPer1M": 0.3,
+      "outputPer1M": 15.0,
+      "status": "active",
+      "deprecatedAt": null,
+      "expiresAt": null,
+      "lastVerified": "2026-12-30",
+      "sourceUrl": "https://www.anthropic.com/pricing"
+    },
+    "claude-opus": {
+      "name": "Claude Opus 4.x",
+      "inputPer1M": 15.0,
+      "cachedInputPer1M": 1.5,
+      "outputPer1M": 75.0,
+      "status": "active",
+      "deprecatedAt": null,
+      "expiresAt": null,
+      "lastVerified": "2026-12-30",
+      "sourceUrl": "https://www.anthropic.com/pricing"
+    },
+    "gpt-codex": {
+      "name": "OpenAI GPT-5 / Codex",
+      "inputPer1M": 2.5,
+      "cachedInputPer1M": 0.25,
+      "outputPer1M": 10.0,
+      "status": "active",
+      "deprecatedAt": null,
+      "expiresAt": null,
+      "lastVerified": "2026-12-30",
+      "sourceUrl": "https://openai.com/api/pricing/"
+    },
+    "gemini-pro": {
+      "name": "Gemini 2.5 Pro",
+      "inputPer1M": 1.25,
+      "cachedInputPer1M": 0.31,
+      "outputPer1M": 10.0,
+      "status": "active",
+      "deprecatedAt": null,
+      "expiresAt": null,
+      "lastVerified": "2026-12-30",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/pricing"
+    }
+  },
+  "subscriptions": [
+    {
+      "id": "claude-pro",
+      "name": "Claude Pro",
+      "monthlyUsd": 20,
+      "maxTurnsPerMonth": 1800,
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "cursor-pro",
+      "name": "Cursor Pro",
+      "monthlyUsd": 20,
+      "maxTurnsPerMonth": 1500,
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "codex-plus",
+      "name": "ChatGPT / Codex Plus",
+      "monthlyUsd": 20,
+      "maxTurnsPerMonth": 1800,
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "claude-max-5x",
+      "name": "Claude Max 5x",
+      "monthlyUsd": 100,
+      "maxTurnsPerMonth": 9000,
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "claude-max-20x",
+      "name": "Claude Max 20x",
+      "monthlyUsd": 200,
+      "maxTurnsPerMonth": 36000,
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30"
+    },
+    {
+      "id": "codex-pro",
+      "name": "ChatGPT / Codex Pro",
+      "monthlyUsd": 200,
+      "maxTurnsPerMonth": 30000,
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30"
+    }
+  ],
+  "mcpServers": {
+    "github": {
+      "label": "GitHub MCP",
+      "tools": 26,
+      "tokens": 5800,
+      "category": "vcs",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Scope to specific toolsets (e.g. repos, pull_requests) or use `gh` CLI to save ~5,800 tokens/turn.",
+      "tipKo": "필요한 toolset만 제한하거나 `gh` CLI로 대체하면 턴당 약 5,800 토큰을 절약합니다."
+    },
+    "playwright": {
+      "label": "Playwright MCP",
+      "tools": 22,
+      "tokens": 5200,
+      "category": "browser",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Heavy browser schema. Disable when doing pure backend/refactoring work.",
+      "tipKo": "브라우저 스키마가 큽니다. UI 테스트가 없는 작업 시 비활성화하세요."
+    },
+    "puppeteer": {
+      "label": "Puppeteer MCP",
+      "tools": 14,
+      "tokens": 3400,
+      "category": "browser",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Avoid running alongside Playwright MCP to eliminate duplicate browser tool schemas.",
+      "tipKo": "Playwright MCP와 동시 활성화 시 중복 스키마가 발생합니다. 하나만 유지하세요."
+    },
+    "filesystem": {
+      "label": "Filesystem MCP",
+      "tools": 11,
+      "tokens": 2400,
+      "category": "local",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Claude Code, Cursor, and Codex already have native file tools. Disable Filesystem MCP in IDEs.",
+      "tipKo": "Claude Code·Cursor·Codex는 내장 파일 도구가 있어 중복됩니다. IDE에서는 끄는 것을 권장합니다."
+    },
+    "postgres": {
+      "label": "PostgreSQL MCP",
+      "tools": 8,
+      "tokens": 1900,
+      "category": "database",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Keep read-only and enable only during schema/query debugging.",
+      "tipKo": "DB 스키마·쿼리 디버깅 시에만 켜고 읽기 전용으로 제한하세요."
+    },
+    "supabase": {
+      "label": "Supabase MCP",
+      "tools": 20,
+      "tokens": 4900,
+      "category": "database",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Large management API surface. Toggle off when not modifying DB/Edge Functions.",
+      "tipKo": "관리 API 도구가 많습니다. DB·Edge Function 작업 외에는 꺼두세요."
+    },
+    "notion": {
+      "label": "Notion MCP",
+      "tools": 19,
+      "tokens": 4600,
+      "category": "docs",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "High schema overhead per turn. Enable per-session only when syncing docs.",
+      "tipKo": "턴당 스키마 부담이 큽니다. 문서 동기화 세션에서만 활성화하세요."
+    },
+    "slack": {
+      "label": "Slack MCP",
+      "tools": 12,
+      "tokens": 2900,
+      "category": "comms",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Turn off during deep coding sprints; use webhook scripts for automated alerts.",
+      "tipKo": "집중 코딩 시 비활성화하고, 단순 알림은 웹훅 스크립트로 대체하세요."
+    },
+    "linear": {
+      "label": "Linear MCP",
+      "tools": 15,
+      "tokens": 3600,
+      "category": "pm",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Disable when not triaging tickets to reclaim ~3.6K tokens/turn.",
+      "tipKo": "이슈 트리아지 작업 외에는 비활성화해 턴당 약 3.6K 토큰을 확보하세요."
+    },
+    "figma": {
+      "label": "Figma MCP",
+      "tools": 10,
+      "tokens": 2700,
+      "category": "design",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Enable only during UI layout extraction, then disable.",
+      "tipKo": "UI 시안 추출 시에만 켠 뒤 바로 끄는 것이 효율적입니다."
+    },
+    "sentry": {
+      "label": "Sentry MCP",
+      "tools": 14,
+      "tokens": 3500,
+      "category": "monitoring",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Enable only during incident triage.",
+      "tipKo": "장애 분석 시에만 활성화하세요."
+    },
+    "stripe": {
+      "label": "Stripe MCP",
+      "tools": 18,
+      "tokens": 4400,
+      "category": "payments",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Heavy billing schema. Keep disabled outside payment integration tasks.",
+      "tipKo": "결제 스키마가 큽니다. 결제 연동 작업 외에는 비활성화하세요."
+    },
+    "brave-search": {
+      "label": "Brave Search MCP",
+      "tools": 2,
+      "tokens": 650,
+      "category": "search",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Lightweight server (~650 tokens). Safe to keep enabled.",
+      "tipKo": "경량 서버(~650 토큰)로 상시 활성화 부담이 적습니다."
+    },
+    "sequential-thinking": {
+      "label": "Sequential Thinking MCP",
+      "tools": 1,
+      "tokens": 950,
+      "category": "reasoning",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Modern reasoning models (Opus/Sonnet/o3) think natively; often redundant.",
+      "tipKo": "최신 추론 모델은 자체 사고 기능이 있어 중복될 수 있습니다."
+    },
+    "context7": {
+      "label": "Context7 Docs MCP",
+      "tools": 2,
+      "tokens": 720,
+      "category": "docs",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "High ROI, lightweight (~720 tokens). Great default server.",
+      "tipKo": "가볍고(~720 토큰) 최신 문서 참조 효율이 높아 기본 유지 추천."
+    },
+    "memory": {
+      "label": "Memory Graph MCP",
+      "tools": 9,
+      "tokens": 2100,
+      "category": "memory",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Replace with concise CLAUDE.md / AGENTS.md files if graph ops aren't needed.",
+      "tipKo": "그래프 메모리가 꼭 필요 없다면 짧은 CLAUDE.md / AGENTS.md로 대체하세요."
+    },
+    "fetch": {
+      "label": "Fetch MCP",
+      "tools": 1,
+      "tokens": 420,
+      "category": "web",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Ultra-lightweight (~420 tokens).",
+      "tipKo": "초경량(~420 토큰) 서버입니다."
+    },
+    "docker": {
+      "label": "Docker MCP",
+      "tools": 13,
+      "tokens": 3100,
+      "category": "devops",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Shell `docker` commands use 0 upfront schema tokens compared to Docker MCP.",
+      "tipKo": "터미널 `docker` 명령은 선소모 토큰이 0입니다. CLI 사용을 권장합니다."
+    },
+    "jira": {
+      "label": "Jira / Atlassian MCP",
+      "tools": 24,
+      "tokens": 5900,
+      "category": "pm",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Very heavy schema (~5.9K tokens). Use project-scoped config instead of global.",
+      "tipKo": "초대형 스키마(~5.9K 토큰)입니다. 전역 설정 대신 필요 프로젝트에만 넣으세요."
+    },
+    "google": {
+      "label": "Google Workspace / Drive MCP",
+      "tools": 16,
+      "tokens": 3900,
+      "category": "docs",
+      "status": "active",
+      "deprecatedAt": null,
+      "lastVerified": "2026-12-30",
+      "tipEn": "Keep isolated in a dedicated workspace profile.",
+      "tipKo": "문서 전용 프로필로 분리해 코딩 세션 부담을 줄이세요."
+    }
+  }
+}
